@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+eticaret.db
+screenshots/
+.pytest_cache/
+*.tmp

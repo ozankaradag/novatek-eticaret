@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVATEK — Studio Kalitesinde Teknoloji Mağazası</title>
+  <meta name="description" content="NOVATEK ile yeni nesil dizüstü bilgisayarlar, akıllı telefonlar, stüdyo kulaklıkları ve profesyonel monitörler. 2.500 ₺ üzeri aynı gün ücretsiz kargo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Utility Bar -->
+  <div class="utility-bar" role="region" aria-label="Kampanya ve bilgilendirme">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__left">
+        <span class="utility-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          <strong>2.500 ₺</strong> üzeri siparişlerde Aynı Gün Ücretsiz Kargo
+        </span>
+        <span class="utility-sep" aria-hidden="true">·</span>
+        <button type="button" class="utility-coupon-btn" id="copy-coupon-novatek" title="Kupon kodunu kopyala" data-coupon="NOVATEK10">
+          Kupon: <code>NOVATEK10</code> (%10 İndirim)
+        </button>
+        <span class="utility-sep hide-sm" aria-hidden="true">·</span>
+        <button type="button" class="utility-coupon-btn hide-sm" id="copy-coupon-hosgeldin" title="Kupon kodunu kopyala" data-coupon="HOSGELDIN500">
+          <code>HOSGELDIN500</code> (5.000 ₺+ için 500 ₺ İndirim)
+        </button>
+      </div>
+      <div class="utility-bar__right">
+        <span class="sim-badge">
+          <span class="sim-dot" aria-hidden="true"></span>
+          Simülasyon Mağaza · Gerçek Ödeme Alınmaz
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header id="main-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" id="brand-home-link" data-testid="brand-logo" aria-label="NOVATEK Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#0F172A"/>
+            <path d="M7.5 16.5V7.5L16.5 16.5V7.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16.5" cy="7.5" r="1.5" fill="#2563EB"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">NOVATEK</span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="header-search">
+        <svg class="header-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="header-search__input"
+          placeholder="Ürün, marka veya model ara (ör. M4, OLED, ANC)..."
+          autocomplete="off"
+          data-testid="search-input"
+          aria-label="Ürün ara"
+        />
+        <button type="button" id="search-clear-btn" class="header-search__clear hidden" aria-label="Aramayı temizle">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button type="button" class="icon-action-btn" id="btn-favorites" data-testid="btn-favorites" aria-label="Favorilerim">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="action-label">Favorilerim</span>
+          <span class="badge-count" id="favorites-count" data-testid="favorites-count">0</span>
+        </button>
+
+        <button type="button" class="icon-action-btn hidden" id="btn-orders" data-testid="btn-orders" aria-label="Siparişlerim">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/>
+          </svg>
+          <span class="action-label">Siparişlerim</span>
+        </button>
+
+        <button type="button" class="icon-action-btn admin-trigger hidden" id="btn-admin" data-testid="btn-admin" aria-label="Admin Paneli">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span class="action-label">Admin Paneli</span>
+        </button>
+
+        <!-- Auth Guest Button -->
+        <button type="button" class="btn btn-outline btn-sm" id="btn-auth" data-testid="btn-auth">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Giriş Yap</span>
+        </button>
+
+        <!-- Auth Logged-in User Pill -->
+        <div class="user-menu hidden" id="user-menu" data-testid="user-menu">
+          <div class="user-pill">
+            <span class="user-avatar" id="user-avatar-initials">N</span>
+            <div class="user-meta">
+              <span class="user-name" id="user-display-name" data-testid="user-display-name">Kullanıcı</span>
+              <span class="user-role-badge hidden" id="user-role-badge">Admin</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-xs" id="btn-logout" data-testid="btn-logout" title="Çıkış Yap">
+            Çıkış
+          </button>
+        </div>
+
+        <!-- Cart Button -->
+        <button type="button" class="btn btn-primary btn-sm cart-trigger" id="btn-cart" data-testid="btn-cart" aria-label="Sepetim">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="action-label">Sepetim</span>
+          <span class="cart-badge" id="cart-count" data-testid="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Quick Nav -->
+    <nav class="header-nav" aria-label="Kategori menüsü">
+      <div class="container header-nav__inner" id="header-category-nav">
+        <button type="button" class="nav-cat-link is-active" data-category="">Tüm Ürünler</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Showcase Section -->
+    <section id="hero-section" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            2026 Yeni Nesil Donanım Koleksiyonu
+          </div>
+          <h1 class="hero-title">
+            Performansın En Saf Hali. Studio Kalitesinde Teknoloji.
+          </h1>
+          <p class="hero-subtitle">
+            Profesyonel iş istasyonlarından titanyum akıllı saatlere, referans sınıfı kulaklıklardan ultra geniş 4K monitörlere kadar seçkin donanımlar tek çatı altında.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog-section" class="btn btn-primary btn-lg" id="hero-explore-btn">
+              Ürünleri Keşfet
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="btn btn-outline btn-lg" id="hero-featured-btn">
+              Öne Çıkan Modeller
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>12+</strong>
+              <span>Seçkin Donanım</span>
+            </div>
+            <div class="hero-metric-divider" aria-hidden="true"></div>
+            <div class="hero-metric">
+              <strong>24 Saat</strong>
+              <span>Hızlı Sevkiyat</span>
+            </div>
+            <div class="hero-metric-divider" aria-hidden="true"></div>
+            <div class="hero-metric">
+              <strong>NOVATEK10</strong>
+              <span>%10 Sepet İndirimi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="static/images/hero-tech.png"
+              alt="NOVATEK minimalist çalışma masası donanım koleksiyonu"
+              class="hero-image"
+              id="hero-image"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Trust Pillars -->
+      <div class="container trust-pillars" aria-label="Mağaza güvenceleri">
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>2 Yıl Resmi Garanti</h3>
+            <p>Yetkili servis ve birebir değişim güvencesi</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <h3>Aynı Gün Kargo</h3>
+            <p>16:00'a kadar verilen siparişlerde aynı gün çıkış</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <h3>Güvenli Ödeme Simülasyonu</h3>
+            <p>Uçtan uca doğrulamalı test ödeme altyapısı</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </div>
+          <div>
+            <h3>14 Gün İade</h3>
+            <p>Ücretsiz kargo ile koşulsuz kolay iade süreci</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Filters Section -->
+    <section id="catalog-section" class="catalog-section">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2 class="section-title">Teknoloji Kataloğu</h2>
+            <p class="section-subtitle" id="catalog-count-label" data-testid="catalog-count-label">Tüm ürünler yükleniyor...</p>
+          </div>
+        </div>
+
+        <!-- Category Pill Strip -->
+        <div class="category-pills" id="category-pills" data-testid="category-pills" role="tablist" aria-label="Ürün kategorileri">
+          <button type="button" class="cat-pill is-active" data-category="" data-testid="cat-pill-all">Tümü</button>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="filter-bar" id="filter-bar">
+          <div class="filter-group">
+            <label class="filter-field">
+              <span>Min Fiyat (₺)</span>
+              <input type="number" id="filter-min-price" data-testid="filter-min-price" min="0" step="500" placeholder="0" />
+            </label>
+            <label class="filter-field">
+              <span>Maks Fiyat (₺)</span>
+              <input type="number" id="filter-max-price" data-testid="filter-max-price" min="0" step="500" placeholder="100.000" />
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="filter-in-stock" data-testid="filter-in-stock" />
+              <span>Sadece Stoktakiler</span>
+            </label>
+          </div>
+
+          <div class="filter-group filter-group--right">
+            <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-reset-filters" data-testid="btn-reset-filters">
+              Filtreleri Temizle
+            </button>
+            <label class="sort-field">
+              <span>Sırala:</span>
+              <select id="sort-select" data-testid="sort-select" aria-label="Ürün sıralama">
+                <option value="featured">Öne Çıkanlar</option>
+                <option value="price_asc">Fiyat: Düşükten Yükseğe</option>
+                <option value="price_desc">Fiyat: Yüksekten Düşüğe</option>
+                <option value="rating">En Yüksek Puan</option>
+                <option value="newest">En Yeniler</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="product-grid" data-testid="product-grid">
+          <!-- Skeleton cards rendered by JS initially -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="catalog-empty" class="empty-state hidden" data-testid="catalog-empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <h3>Aradığınız kriterlere uygun ürün bulunamadı</h3>
+          <p>Farklı bir arama terimi deneyebilir veya aktif filtreleri temizleyebilirsiniz.</p>
+          <button type="button" class="btn btn-primary" id="btn-empty-reset">Tüm Ürünleri Göster</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo brand-logo--footer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="5" fill="#0F172A"/>
+              <path d="M7.5 16.5V7.5L16.5 16.5V7.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16.5" cy="7.5" r="1.5" fill="#2563EB"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">NOVATEK</span>
+        </div>
+        <p class="footer-desc">
+          Modern stüdyo ve profesyonel donanım perakendeciliği. Tüm ürün görselleri, teknik özellikler ve ödeme akışı ticari simülasyon amacıyla sunulmaktadır.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kategoriler</h4>
+        <ul id="footer-category-links"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kuponlar &amp; Avantajlar</h4>
+        <ul>
+          <li><code>NOVATEK10</code> — Tüm sepette %10 indirim</li>
+          <li><code>HOSGELDIN500</code> — 5.000 ₺ üzeri 500 ₺ indirim</li>
+          <li>2.500 ₺ üzeri siparişlerde ücretsiz kargo</li>
+          <li>Standart kargo ücreti: 79 ₺</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Müşteri Hizmetleri</h4>
+        <ul>
+          <li>2 Yıl Resmi NOVATEK Garantisi</li>
+          <li>14 Gün Koşulsuz İade Hakkı</li>
+          <li>destek@novatek.example</li>
+          <li>Maslak, İstanbul</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 NOVATEK Teknoloji Perakende A.Ş. · Simülasyon E-Ticaret Platformu</span>
+      <span>Fiyatlar KDV dahildir.</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SLIDE-OVER CART DRAWER
+       ========================================================= -->
+  <div id="cart-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer hidden" data-testid="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div class="drawer-header">
+      <div>
+        <h2 id="cart-drawer-title">Sepetim</h2>
+        <span class="drawer-subtitle" id="cart-drawer-subtitle">0 ürün</span>
+      </div>
+      <button type="button" class="modal-close-btn" id="close-cart-btn" data-testid="close-cart-btn" aria-label="Sepeti kapat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cart-items-container" data-testid="cart-items-container">
+      <!-- Cart items rendered by JS -->
+    </div>
+
+    <div class="drawer-footer" id="cart-footer">
+      <!-- Coupon Box -->
+      <div class="coupon-box">
+        <div class="coupon-input-row">
+          <input
+            type="text"
+            id="coupon-input"
+            data-testid="coupon-input"
+            placeholder="Kupon kodu (ör. NOVATEK10)"
+            autocomplete="off"
+          />
+          <button type="button" class="btn btn-outline btn-sm" id="apply-coupon-btn" data-testid="apply-coupon">
+            Uygula
+          </button>
+        </div>
+        <div id="coupon-feedback" class="coupon-feedback hidden" data-testid="coupon-feedback"></div>
+      </div>
+
+      <!-- Summary Rows -->
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Ara Toplam</span>
+          <strong id="cart-subtotal" data-testid="cart-subtotal">0 ₺</strong>
+        </div>
+        <div class="summary-row">
+          <span>Kargo</span>
+          <strong id="cart-shipping" data-testid="cart-shipping">0 ₺</strong>
+        </div>
+        <div class="summary-row summary-row--discount hidden" id="cart-discount-row">
+          <span>Kupon İndirimi (<span id="cart-discount-code"></span>)</span>
+          <strong id="cart-discount" data-testid="cart-discount">-0 ₺</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row summary-row--total">
+          <span>Genel Toplam</span>
+          <strong id="cart-total" data-testid="cart-total">0 ₺</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="btn-checkout" data-testid="btn-checkout">
+        Ödemeye Geç
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       PRODUCT DETAIL MODAL
+       ========================================================= -->
+  <div id="product-modal" class="modal-overlay hidden" data-testid="product-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-card modal-card--xl">
+      <button type="button" class="modal-close-btn modal-close-btn--floating" id="close-product-modal" data-testid="close-product-modal" aria-label="Ürün detayını kapat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div id="product-detail-content" class="product-detail-body">
+        <!-- Rendered dynamically by store.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SIMULATED CHECKOUT MODAL
+       ========================================================= -->
+  <div id="checkout-modal" class="modal-overlay hidden" data-testid="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-card modal-card--xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="checkout-modal-title">Siparişi Tamamla</h2>
+          <span class="sim-notice-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Simülasyon Ödeme — Gerçek kart çekimi yapılmaz
+          </span>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-checkout-modal" data-testid="close-checkout-modal" aria-label="Ödeme penceresini kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <div id="checkout-form-view" class="checkout-layout">
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <div class="checkout-section">
+            <h3>1. Teslimat Bilgileri</h3>
+            <div class="form-grid-2">
+              <label class="form-field">
+                <span>Ad Soyad *</span>
+                <input type="text" id="checkout-name" data-testid="checkout-name" required placeholder="Ahmet Yılmaz" />
+              </label>
+              <label class="form-field">
+                <span>E-posta *</span>
+                <input type="email" id="checkout-email" data-testid="checkout-email" required placeholder="ahmet@novatek.com" />
+              </label>
+              <label class="form-field">
+                <span>Telefon *</span>
+                <input type="tel" id="checkout-phone" data-testid="checkout-phone" required placeholder="0532 000 00 00" />
+              </label>
+              <label class="form-field">
+                <span>Şehir *</span>
+                <input type="text" id="checkout-city" data-testid="checkout-city" required placeholder="İstanbul" />
+              </label>
+            </div>
+            <label class="form-field">
+              <span>Açık Teslimat Adresi *</span>
+              <textarea id="checkout-address" data-testid="checkout-address" rows="2" required placeholder="Mahalle, cadde, bina ve daire bilgisi..."></textarea>
+            </label>
+          </div>
+
+          <div class="checkout-section">
+            <div class="checkout-section__head">
+              <h3>2. Kart Bilgileri (Simülasyon)</h3>
+              <button type="button" class="btn btn-ghost btn-xs" id="fill-test-card-btn" data-testid="fill-test-card-btn">
+                Test Kartı Doldur
+              </button>
+            </div>
+
+            <!-- Live Credit Card Visual Preview -->
+            <div class="credit-card-preview" id="credit-card-preview" aria-hidden="true">
+              <div class="cc-top">
+                <span class="cc-chip"></span>
+                <span class="cc-network">NOVATEK PAY · TEST</span>
+              </div>
+              <div class="cc-number" id="cc-preview-number">•••• •••• •••• ••••</div>
+              <div class="cc-bottom">
+                <div>
+                  <span class="cc-label">KART SAHİBİ</span>
+                  <div class="cc-value" id="cc-preview-name">AD SOYAD</div>
+                </div>
+                <div>
+                  <span class="cc-label">SON KULL.</span>
+                  <div class="cc-value" id="cc-preview-expiry">MM/YY</div>
+                </div>
+                <div>
+                  <span class="cc-label">CVV</span>
+                  <div class="cc-value" id="cc-preview-cvv">•••</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-card">
+              <label class="form-field form-field--full">
+                <span>Kart Numarası (16 Hane) *</span>
+                <input
+                  type="text"
+                  id="checkout-card-number"
+                  data-testid="checkout-card-number"
+                  inputmode="numeric"
+                  maxlength="19"
+                  required
+                  placeholder="4543 6000 1234 5678"
+                />
+              </label>
+              <label class="form-field">
+                <span>Son Kullanma (AA/YY) *</span>
+                <input
+                  type="text"
+                  id="checkout-card-expiry"
+                  data-testid="checkout-card-expiry"
+                  inputmode="numeric"
+                  maxlength="5"
+                  required
+                  placeholder="12/28"
+                />
+              </label>
+              <label class="form-field">
+                <span>CVV *</span>
+                <input
+                  type="text"
+                  id="checkout-card-cvv"
+                  data-testid="checkout-card-cvv"
+                  inputmode="numeric"
+                  maxlength="4"
+                  required
+                  placeholder="123"
+                />
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="checkout-submit-btn" data-testid="checkout-submit">
+            Siparişi Onayla
+          </button>
+        </form>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="checkout-summary" aria-label="Sipariş özeti">
+          <h3>Sipariş Özeti</h3>
+          <div id="checkout-items-list" class="checkout-items-list"></div>
+          <div class="summary-divider"></div>
+          <div class="cart-summary">
+            <div class="summary-row">
+              <span>Ara Toplam</span>
+              <strong id="checkout-subtotal">0 ₺</strong>
+            </div>
+            <div class="summary-row">
+              <span>Kargo</span>
+              <strong id="checkout-shipping">0 ₺</strong>
+            </div>
+            <div class="summary-row summary-row--discount hidden" id="checkout-discount-row">
+              <span>İndirim</span>
+              <strong id="checkout-discount">-0 ₺</strong>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row summary-row--total">
+              <span>Ödenecek Tutar</span>
+              <strong id="checkout-total" data-testid="checkout-total">0 ₺</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Order Confirmation View -->
+      <div id="order-confirmation-view" class="order-confirmation hidden" data-testid="order-confirmation">
+        <div class="confirm-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3>Siparişiniz Başarıyla Oluşturuldu!</h3>
+        <p class="confirm-lead">Siparişiniz hazırlanmak üzere işleme alındı. Sipariş takip kodunuz aşağıdadır:</p>
+        <div class="confirm-code-box">
+          <span>Sipariş Kodu</span>
+          <strong id="confirmed-order-code" data-testid="confirmed-order-code">NVT-2026-0000</strong>
+        </div>
+        <div id="confirmed-order-details" class="confirm-details"></div>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-primary" id="confirm-view-orders-btn" data-testid="confirm-view-orders">
+            Siparişlerimi Görüntüle
+          </button>
+          <button type="button" class="btn btn-outline" id="confirm-continue-btn" data-testid="confirm-continue">
+            Alışverişe Devam Et
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AUTH MODAL (GİRİŞ YAP / KAYIT OL)
+       ========================================================= -->
+  <div id="auth-modal" class="modal-overlay hidden" data-testid="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card modal-card--sm">
+      <div class="modal-header">
+        <h2 id="auth-modal-title">NOVATEK Hesabı</h2>
+        <button type="button" class="modal-close-btn" id="close-auth-modal" data-testid="close-auth-modal" aria-label="Hesap penceresini kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" id="tab-login" data-testid="tab-login" role="tab" aria-selected="true">Giriş Yap</button>
+        <button type="button" class="auth-tab" id="tab-register" data-testid="tab-register" role="tab" aria-selected="false">Kayıt Ol</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="demo-fill-row">
+          <button type="button" class="btn btn-outline btn-xs" id="fill-demo-customer" data-testid="fill-demo-customer">
+            Demo Müşteri Doldur
+          </button>
+          <button type="button" class="btn btn-outline btn-xs" id="fill-demo-admin" data-testid="fill-demo-admin">
+            Demo Admin Doldur
+          </button>
+        </div>
+        <label class="form-field">
+          <span>E-posta</span>
+          <input type="email" id="login-email" data-testid="login-email" required placeholder="ornek@novatek.com" />
+        </label>
+        <label class="form-field">
+          <span>Şifre</span>
+          <input type="password" id="login-password" data-testid="login-password" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit" data-testid="login-submit">
+          Giriş Yap
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden" novalidate>
+        <label class="form-field">
+          <span>Ad Soyad</span>
+          <input type="text" id="register-name" data-testid="register-name" required placeholder="Adınız Soyadınız" />
+        </label>
+        <label class="form-field">
+          <span>E-posta</span>
+          <input type="email" id="register-email" data-testid="register-email" required placeholder="ornek@novatek.com" />
+        </label>
+        <label class="form-field">
+          <span>Şifre (en az 6 karakter)</span>
+          <input type="password" id="register-password" data-testid="register-password" required minlength="6" placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block" id="register-submit" data-testid="register-submit">
+          Kayıt Ol ve Giriş Yap
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MY ORDERS MODAL (SİPARİŞLERİM)
+       ========================================================= -->
+  <div id="orders-modal" class="modal-overlay hidden" data-testid="orders-modal" role="dialog" aria-modal="true" aria-labelledby="orders-modal-title">
+    <div class="modal-card modal-card--lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="orders-modal-title">Siparişlerim</h2>
+          <p class="modal-subtitle">Geçmiş ve aktif siparişlerinizin durumu</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-orders-modal" data-testid="close-orders-modal" aria-label="Siparişlerimi kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="orders-list-container" class="orders-list-container" data-testid="orders-list-container"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FAVORITES MODAL (FAVORİLERİM)
+       ========================================================= -->
+  <div id="favorites-modal" class="modal-overlay hidden" data-testid="favorites-modal" role="dialog" aria-modal="true" aria-labelledby="favorites-modal-title">
+    <div class="modal-card modal-card--lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="favorites-modal-title">Favorilerim</h2>
+          <p class="modal-subtitle">Kaydettiğiniz teknoloji ürünleri</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-favorites-modal" data-testid="close-favorites-modal" aria-label="Favorilerimi kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="favorites-list-container" class="favorites-list-container" data-testid="favorites-list-container"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN PANEL MODAL / OVERLAY
+       ========================================================= -->
+  <div id="admin-modal" class="modal-overlay hidden" data-testid="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-card modal-card--admin">
+      <div class="modal-header">
+        <div>
+          <span class="admin-badge-eyebrow">YÖNETİM KONSOLU</span>
+          <h2 id="admin-modal-title">NOVATEK Admin Paneli</h2>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="admin-refresh-btn" data-testid="admin-refresh-btn">
+            Yenile
+          </button>
+          <button type="button" class="modal-close-btn" id="close-admin-modal" data-testid="close-admin-modal" aria-label="Admin panelini kapat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-body">
+        <!-- 4 KPI Cards -->
+        <div class="admin-kpi-grid" id="admin-kpi-grid" data-testid="admin-kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Toplam Ciro</span>
+            <strong class="kpi-value" id="kpi-revenue" data-testid="kpi-revenue">0 ₺</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Toplam Sipariş</span>
+            <strong class="kpi-value" id="kpi-orders" data-testid="kpi-orders">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Aktif Ürün</span>
+            <strong class="kpi-value" id="kpi-products" data-testid="kpi-products">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Kayıtlı Üye</span>
+            <strong class="kpi-value" id="kpi-users" data-testid="kpi-users">0</strong>
+          </div>
+        </div>
+
+        <!-- Low Stock Alert List -->
+        <div class="admin-low-stock" id="admin-low-stock" data-testid="admin-low-stock"></div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab is-active" id="admin-tab-products" data-testid="admin-tab-products" role="tab">
+            Ürün Yönetimi
+          </button>
+          <button type="button" class="admin-tab" id="admin-tab-orders" data-testid="admin-tab-orders" role="tab">
+            Sipariş Yönetimi
+          </button>
+        </div>
+
+        <!-- Tab 1: Products Management -->
+        <div id="admin-products-pane" class="admin-pane" data-testid="admin-products-pane">
+          <div class="admin-pane-toolbar">
+            <h3>Katalogdaki Ürünler</h3>
+            <button type="button" class="btn btn-primary btn-sm" id="admin-new-product-btn" data-testid="admin-new-product-btn">
+              + Yeni Ürün Ekle
+            </button>
+          </div>
+
+          <!-- Create / Edit Product Form Drawer/Card -->
+          <form id="admin-product-form" class="admin-product-form hidden" data-testid="admin-product-form" novalidate>
+            <div class="admin-form-head">
+              <h4 id="admin-form-title">Yeni Ürün Ekle</h4>
+              <button type="button" class="btn btn-ghost btn-xs" id="admin-form-cancel-btn">Vazgeç</button>
+            </div>
+            <input type="hidden" id="admin-prod-id" />
+            <div class="form-grid-3">
+              <label class="form-field">
+                <span>Ürün Adı *</span>
+                <input type="text" id="admin-prod-name" data-testid="admin-prod-name" required placeholder="ör. NovaBook Air 14" />
+              </label>
+              <label class="form-field">
+                <span>Marka *</span>
+                <input type="text" id="admin-prod-brand" data-testid="admin-prod-brand" required placeholder="ör. NOVATEK" />
+              </label>
+              <label class="form-field">
+                <span>Kategori *</span>
+                <select id="admin-prod-category" data-testid="admin-prod-category" required></select>
+              </label>
+              <label class="form-field">
+                <span>Fiyat (₺) *</span>
+                <input type="number" id="admin-prod-price" data-testid="admin-prod-price" min="1" step="1" required placeholder="24999" />
+              </label>
+              <label class="form-field">
+                <span>Eski Fiyat (₺, opsiyonel)</span>
+                <input type="number" id="admin-prod-old-price" data-testid="admin-prod-old-price" min="0" step="1" placeholder="28999" />
+              </label>
+              <label class="form-field">
+                <span>Stok Adedi *</span>
+                <input type="number" id="admin-prod-stock" data-testid="admin-prod-stock" min="0" step="1" required placeholder="10" />
+              </label>
+            </div>
+
+            <div class="form-grid-2 admin-image-row">
+              <label class="form-field">
+                <span>Ürün Görseli *</span>
+                <select id="admin-prod-image" data-testid="admin-prod-image" required></select>
+              </label>
+              <div class="admin-image-preview-wrap">
+                <img id="admin-prod-image-preview" src="static/images/products/laptop-pro.png" alt="Seçili ürün görseli önizleme" />
+                <label class="filter-checkbox">
+                  <input type="checkbox" id="admin-prod-featured" data-testid="admin-prod-featured" />
+                  <span>Öne Çıkan Ürün</span>
+                </label>
+              </div>
+            </div>
+
+            <label class="form-field">
+              <span>Açıklama *</span>
+              <textarea id="admin-prod-description" data-testid="admin-prod-description" rows="2" required placeholder="Ürünün temel özellikleri ve kullanım senaryosu..."></textarea>
+            </label>
+
+            <div class="admin-specs-editor">
+              <div class="admin-specs-head">
+                <span>Teknik Özellikler</span>
+                <button type="button" class="btn btn-outline btn-xs" id="admin-add-spec-btn">+ Özellik Satırı Ekle</button>
+              </div>
+              <div id="admin-specs-rows" class="admin-specs-rows"></div>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-primary" id="admin-prod-submit-btn" data-testid="admin-prod-submit">
+                Ürünü Kaydet
+              </button>
+            </div>
+          </form>
+
+          <!-- Products Table -->
+          <div class="table-wrap">
+            <table class="admin-table" id="admin-products-table" data-testid="admin-products-table">
+              <thead>
+                <tr>
+                  <th>Ürün</th>
+                  <th>Kategori</th>
+                  <th>Fiyat</th>
+                  <th>Stok</th>
+                  <th>Durum</th>
+                  <th class="text-right">İşlemler</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Orders Management -->
+        <div id="admin-orders-pane" class="admin-pane hidden" data-testid="admin-orders-pane">
+          <div class="admin-pane-toolbar">
+            <h3>Tüm Siparişler</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table" id="admin-orders-table" data-testid="admin-orders-table">
+              <thead>
+                <tr>
+                  <th>Sipariş Kodu</th>
+                  <th>Müşteri</th>
+                  <th>Ürünler</th>
+                  <th>Tutar</th>
+                  <th>Tarih</th>
+                  <th>Durum</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal (No native confirm) -->
+  <div id="confirm-dialog" class="modal-overlay hidden" data-testid="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
+    <div class="modal-card modal-card--xs">
+      <h3 id="confirm-dialog-title">Ürünü Sil</h3>
+      <p id="confirm-dialog-message">Bu ürünü katalogdan silmek istediğinize emin misiniz?</p>
+      <div class="confirm-dialog-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="confirm-dialog-cancel" data-testid="confirm-dialog-cancel">Vazgeç</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirm-dialog-ok" data-testid="confirm-dialog-ok">Evet, Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="static/js/local-store.js"></script>
+  <script src="static/js/api.js"></script>
+  <script src="static/js/store.js"></script>
+  <script src="static/js/checkout.js"></script>
+  <script src="static/js/admin.js"></script>
+</body>
+</html>
