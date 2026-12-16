@@ -1,6 +1,6 @@
 # NOVATEK — Teknoloji E-Ticaret Platformu
 
-Modern teknoloji ürünleri için **Flask + SQLite** arka ucu ve **GitHub Pages Hibrit Modu** (statik modda `localStorage` tabanlı tam simülasyon motoru) ile geliştirilmiş tam kapsamlı e-ticaret platformu.
+Modern teknoloji ürünleri için **Flask + SQLite** arka ucu ve **GitHub Pages Hibrit Modu** (statik modda `localStorage` tabanlı tam simülasyon motoru) ile geliştirilmiş, **6 kategoride 24 ürün (kategori başına 4 ürün)** sunan tam kapsamlı e-ticaret platformu.
 
 ## Canlı Demo (GitHub Pages)
 
@@ -31,8 +31,8 @@ Modern teknoloji ürünleri için **Flask + SQLite** arka ucu ve **GitHub Pages 
 `PRAGMA foreign_keys = ON` ile ilişkisel bütünlüğü korunan tablolar (`db.py`):
 
 1. `users` — Müşteri ve yönetici hesapları (`werkzeug.security` parola özetleri)
-2. `categories` — 6 teknoloji ürün kategorisi
-3. `products` — Teknik özellikler (`specs_json`), stok, indirim ve ortalama puan
+2. `categories` — 6 teknoloji ürün kategorisi (kategori başına 4 ürün)
+3. `products` — 24 teknoloji ürünü, teknik özellikler (`specs_json`), stok, indirim ve ortalama puan
 4. `orders` — Sipariş özeti, kupon, kargo, ödeme son 4 hanesi ve durum takibi
 5. `order_items` — Sipariş kalemleri (`ON DELETE CASCADE` / `ON DELETE SET NULL`)
 6. `reviews` — Müşteri değerlendirmeleri ve otomatik puan hesaplama

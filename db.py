@@ -544,6 +544,300 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             },
             "created_at": "2026-11-21 17:30:00",
         },
+        {
+            "category_slug": "laptoplar",
+            "name": "AeroBook Air 14 OLED",
+            "slug": "aerobook-air-14-oled",
+            "brand": "NOVATEK",
+            "price": 42999,
+            "old_price": 46999,
+            "stock": 16,
+            "is_featured": 0,
+            "image_url": "/static/images/products/laptop-air.png",
+            "description": (
+                "Sadece 1.18 kg ağırlığındaki şampanya-gümüş magnezyum-alüminyum gövdesiyle mobil "
+                "profesyoneller için üretildi. 14 inç 2.8K 120Hz OLED ekranı, fansız sessiz soğutma "
+                "mimarisi ve 18 saatlik pil ömrüyle gün boyu yanınızda."
+            ),
+            "specs": {
+                "İşlemci": "NOVATEK M4 10 Çekirdek",
+                "Bellek (RAM)": "16 GB LPDDR5X",
+                "Depolama": "512 GB NVMe PCIe 4.0 SSD",
+                "Ekran": "14.0\" 2880x1800 OLED 120Hz %100 DCI-P3",
+                "Batarya": "72 Wh (18 Saate Kadar)",
+                "Bağlantı": "2x Thunderbolt 4, USB-A, Wi-Fi 6E",
+                "Ağırlık": "1.18 kg",
+            },
+            "created_at": "2026-11-22 09:00:00",
+        },
+        {
+            "category_slug": "laptoplar",
+            "name": "WorkStation Z16 Studio RTX",
+            "slug": "workstation-z16-studio-rtx",
+            "brand": "NovaWork",
+            "price": 78999,
+            "old_price": 84999,
+            "stock": 4,
+            "is_featured": 1,
+            "image_url": "/static/images/products/laptop-studio.png",
+            "description": (
+                "3D modelleme, yerel yapay zeka eğitimi ve 8K renk derecelendirme iş yükleri için "
+                "ISV sertifikalı mobil iş istasyonu. 64 GB ECC destekli bellek, RTX 4080 Studio GPU "
+                "ve Pantone onaylı 4K OLED dokunmatik panel bir arada."
+            ),
+            "specs": {
+                "İşlemci": "Intel Core Ultra 9 185H",
+                "Ekran Kartı": "NVIDIA GeForce RTX 4080 12GB Studio",
+                "Bellek (RAM)": "64 GB DDR5 5600MHz",
+                "Depolama": "2 TB NVMe RAID0 SSD",
+                "Ekran": "16.0\" 3840x2400 OLED Pantone Onaylı",
+                "Bağlantı": "2x Thunderbolt 4, SD Express, RJ-45 2.5G",
+                "Ağırlık": "2.25 kg",
+            },
+            "created_at": "2026-11-22 10:30:00",
+        },
+        {
+            "category_slug": "telefonlar",
+            "name": "NovaPhone 16 Air 128GB",
+            "slug": "novaphone-16-air-128gb",
+            "brand": "NOVATEK",
+            "price": 38499,
+            "old_price": 41999,
+            "stock": 21,
+            "is_featured": 0,
+            "image_url": "/static/images/products/phone-air.png",
+            "description": (
+                "Yalnızca 5.6 mm inceliği ve buzul mavisi seramik-cam arka yüzeyiyle şıklığı ve "
+                "ergonomiyi ön planda tutan 5G akıllı telefon. 48 MP optik sabitlenmiş ana kamera ve "
+                "gün boyu yeten akıllı enerji yönetimiyle akıcı günlük kullanım."
+            ),
+            "specs": {
+                "Ekran": "6.5\" OLED 120Hz HDR10+",
+                "İşlemci": "N16 4nm Altı Çekirdek",
+                "Depolama": "128 GB UFS 4.0",
+                "Kamera": "48 MP OIS Ana + 12 MP Ultra Geniş",
+                "Batarya": "4100 mAh + 35W Hızlı Şarj",
+                "Kalınlık / Ağırlık": "5.6 mm / 149 g",
+            },
+            "created_at": "2026-11-22 12:00:00",
+        },
+        {
+            "category_slug": "telefonlar",
+            "name": "VoltEdge Gaming Phone 5G",
+            "slug": "voltedge-gaming-phone-5g",
+            "brand": "VoltGaming",
+            "price": 44999,
+            "old_price": 48999,
+            "stock": 9,
+            "is_featured": 0,
+            "image_url": "/static/images/products/phone-gaming.png",
+            "description": (
+                "165Hz AMOLED e-spor ekranı, ultrasonik omuz tetik tuşları ve aktif grafen-buhar "
+                "odacıklı soğutmasıyla mobil oyunlarda kesintisiz 120fps performans. Çift USB-C portu "
+                "sayesinde şarj ederken bile ellerinizi rahatsız etmez."
+            ),
+            "specs": {
+                "Ekran": "6.8\" AMOLED 165Hz (960Hz Dokunma Örnekleme)",
+                "İşlemci": "Snapdragon 8 Elite (3nm)",
+                "Bellek / Depolama": "16 GB LPDDR5X / 512 GB",
+                "Batarya": "6000 mAh + 80W Bypass Şarj",
+                "Kontrol": "Çift Ultrasonik Omuz Tetik Tuşu",
+                "Ses": "Çift Simetrik Stereo Hoparlör + 3.5mm Jak",
+            },
+            "created_at": "2026-11-22 13:30:00",
+        },
+        {
+            "category_slug": "ses-kulaklik",
+            "name": "StudioWave Hi-Res Masaüstü Hoparlör",
+            "slug": "studiowave-hi-res-masaustu-hoparlor",
+            "brand": "SonicPro",
+            "price": 12999,
+            "old_price": 14499,
+            "stock": 11,
+            "is_featured": 0,
+            "image_url": "/static/images/products/audio-speaker.png",
+            "description": (
+                "Mat antrasit akustik gövde, fırçalanmış alüminyum ön panel ve çift Class-D amplifikatör "
+                "ile masanızda stüdyo monitörü netliğinde sahne genişliği. USB-C DAC, Bluetooth 5.3 LDAC "
+                "ve TRS dengeli girişlerle tüm kurulumlara hazır."
+            ),
+            "specs": {
+                "Güç Çıkışı": "2x 50W RMS Bi-Amp Class-D",
+                "Sürücüler": "4\" Kevlar Woofer + 1\" İpek Dome Tweeter",
+                "Frekans Tepkisi": "42 Hz – 40 kHz (Hi-Res Audio)",
+                "Girişler": "USB-C (24-bit/192kHz DAC), TRS, AUX, BT 5.3 LDAC",
+                "Gövde": "Titreşim Önleyici MDF + Fırçalanmış Alüminyum",
+            },
+            "created_at": "2026-11-22 14:45:00",
+        },
+        {
+            "category_slug": "ses-kulaklik",
+            "name": "ClearCast USB-C Stüdyo Mikrofon",
+            "slug": "clearcast-usb-c-studyo-mikrofon",
+            "brand": "SonicPro",
+            "price": 6899,
+            "old_price": 7699,
+            "stock": 17,
+            "is_featured": 0,
+            "image_url": "/static/images/products/audio-mic.png",
+            "description": (
+                "Podcast, canlı yayın ve vokal kayıtları için 25 mm altın kaplama kondansatör kapsül ve "
+                "dahili DSP gürültü filtresi. Dokunmatik sessize alma düğmesi, sıfır gecikmeli kulaklık "
+                "monitör çıkışı ve ağır metal masa standı kutudan çıktığı anda kullanıma hazır."
+            ),
+            "specs": {
+                "Kapsül": "25 mm Kondansatör (Kardioid / Çok Yönlü)",
+                "Örnekleme": "24-bit / 192 kHz Stüdyo Kalitesi",
+                "Frekans Tepkisi": "20 Hz – 20 kHz",
+                "Kontroller": "Kazanç (Gain), Kulaklık Ses, Dokunmatik Mute",
+                "Bağlantı": "USB-C + 3.5mm Sıfır Gecikmeli Monitör",
+            },
+            "created_at": "2026-11-22 16:00:00",
+        },
+        {
+            "category_slug": "monitorler",
+            "name": "ProColor 32\" 6K Referans Monitör",
+            "slug": "procolor-32-6k-referans-monitor",
+            "brand": "PixelView",
+            "price": 34999,
+            "old_price": 38999,
+            "stock": 6,
+            "is_featured": 1,
+            "image_url": "/static/images/products/monitor-6k.png",
+            "description": (
+                "32 inç 6K (6016x3384) Retina çözünürlük, Nano-Matte yansıma önleyici cam ve 600 nit "
+                "HDR parlaklıkla sinema post-prodüksiyonu ve üst düzey mühendislik için üretildi. "
+                "Thunderbolt 4 üzerinden 98W şarj ve papatya dizilimi (daisy-chain) desteği sunar."
+            ),
+            "specs": {
+                "Ekran Boyutu": "32 inç 6K UHD+ (6016x3384)",
+                "Panel": "IPS Black Nano-Matte, 600 nit, HDR600",
+                "Renk Doğruluğu": "%99.8 DCI-P3, 10-bit (Delta E < 0.8)",
+                "Bağlantılar": "2x Thunderbolt 4 (98W PD), HDMI 2.1, DP 1.4",
+                "Stand": "Anodize Alüminyum Yükseklik & Eğim Ayarlı",
+            },
+            "created_at": "2026-11-22 17:15:00",
+        },
+        {
+            "category_slug": "monitorler",
+            "name": "SwiftPlay 24\" 240Hz Esports IPS",
+            "slug": "swiftplay-24-240hz-esports-ips",
+            "brand": "CurveMax",
+            "price": 11499,
+            "old_price": 12999,
+            "stock": 19,
+            "is_featured": 0,
+            "image_url": "/static/images/products/monitor-esports.png",
+            "description": (
+                "Turnuva standardı 24.5 inç Fast IPS paneli, gerçek 240Hz yenileme hızı ve 0.5ms GtG "
+                "tepki süresiyle rekabetçi FPS oyuncularına sıfır hareket bulanıklığı sağlar. Kompakt "
+                "köşeli ayak tasarımı klavye ve mouse pad için ekstra alan bırakır."
+            ),
+            "specs": {
+                "Ekran": "24.5 inç Full HD (1920x1080) Fast IPS",
+                "Tazeleme / Tepki": "240Hz / 0.5ms GtG",
+                "Senkronizasyon": "G-Sync Compatible & FreeSync Premium",
+                "Parlaklık / Renk": "400 nit, %99 sRGB, Siyah Dengeleyici",
+                "Ergonomi": "130mm Yükseklik, Pivot, -5°/+20° Eğim",
+            },
+            "created_at": "2026-11-22 18:30:00",
+        },
+        {
+            "category_slug": "giyilebilir",
+            "name": "NovaWatch Classic 44mm Çelik",
+            "slug": "novawatch-classic-44mm-celik",
+            "brand": "ChronoTech",
+            "price": 9899,
+            "old_price": 10999,
+            "stock": 15,
+            "is_featured": 0,
+            "image_url": "/static/images/products/watch-classic.png",
+            "description": (
+                "Fırçalanmış 316L paslanmaz çelik yuvarlak kasa, döner kronograf çerçeve ve lacivert "
+                "hakiki İtalyan deri kayış ile klasik saat zarafetini akıllı bildirimler, NFC ödeme "
+                "ve gelişmiş kalp sağlığı takibiyle buluşturur."
+            ),
+            "specs": {
+                "Kasa & Kayış": "44 mm 316L Paslanmaz Çelik + Lacivert Deri Kayış",
+                "Ekran": "1.47\" Yuvarlak AMOLED Safir Cam",
+                "Sağlık": "EKG, Nabız, Stres & Uyku Analizi",
+                "Pil Ömrü": "5 Güne Kadar + Hızlı Manyetik Şarj",
+                "Su Direnci": "5 ATM (50 Metre)",
+            },
+            "created_at": "2026-11-22 19:45:00",
+        },
+        {
+            "category_slug": "giyilebilir",
+            "name": "SmartRing Horizon Titanyum",
+            "slug": "smartring-horizon-titanyum",
+            "brand": "PulseBand",
+            "price": 8499,
+            "old_price": None,
+            "stock": 13,
+            "is_featured": 1,
+            "image_url": "/static/images/products/watch-ring.png",
+            "description": (
+                "Ekran dikkat dağıtıcısı olmadan yalnızca 3.2 gramlık fırçalanmış Grade 5 titanyum "
+                "yüzük formunda 7/24 uyku kalitesi, kalp hızı değişkenliği (HRV), vücut ısısı ve "
+                "hazırlık skoru takibi. Şık taşınabilir şarj kutusuyla tek şarjda 7 gün kesintisiz."
+            ),
+            "specs": {
+                "Malzeme": "Grade 5 Fırçalanmış Titanyum (PVD Kaplama)",
+                "Sensörler": "Kızılötesi PPG, NTC Sıcaklık, 3D İvmeölçer",
+                "Pil Ömrü": "7 Gün (Şarj Kutusu ile 30 Gün)",
+                "Su Dayanıklılık": "10 ATM (100 Metre)",
+                "Ağırlık": "2.8 – 3.4 g (Numaraya Göre)",
+            },
+            "created_at": "2026-11-22 21:00:00",
+        },
+        {
+            "category_slug": "oyuncu-ekipmanlari",
+            "name": "ProAim Kablosuz Oyun Kontrolcüsü",
+            "slug": "proaim-kablosuz-oyun-kontrolcusu",
+            "brand": "HyperGlide",
+            "price": 3899,
+            "old_price": 4399,
+            "stock": 25,
+            "is_featured": 0,
+            "image_url": "/static/images/products/gaming-controller.png",
+            "description": (
+                "Drift sorununu tarihe gömen Hall-Effect manyetik analog çubuklar, tetik kilidi "
+                "anahtarları ve arkada 4 adet programlanabilir metal pedal ile PC ve konsollarda "
+                "milimetrik nişan hassasiyeti. 1000Hz düşük gecikmeli 2.4GHz alıcı kutuya dahildir."
+            ),
+            "specs": {
+                "Analog Çubuk": "Hall-Effect Manyetik (Sıfır Drift)",
+                "Tetikler": "Kademeli Hair-Trigger Kilitli Hall Tetik",
+                "Arka Tuşlar": "4x Programlanabilir Metal Pedal",
+                "Bağlantı": "2.4GHz (1000Hz), Bluetooth 5.2, USB-C",
+                "Batarya": "1200 mAh (28 Saat Pil Ömrü)",
+            },
+            "created_at": "2026-11-23 10:00:00",
+        },
+        {
+            "category_slug": "oyuncu-ekipmanlari",
+            "name": "ZeroLag 7.1 Kablosuz Oyuncu Kulaklığı",
+            "slug": "zerolag-7-1-kablosuz-oyuncu-kulakligi",
+            "brand": "MechCore",
+            "price": 5799,
+            "old_price": 6499,
+            "stock": 14,
+            "is_featured": 0,
+            "image_url": "/static/images/products/gaming-headset.png",
+            "description": (
+                "12 ms ultra düşük gecikmeli 2.4GHz kablosuz bağlantı + eşzamanlı Bluetooth desteği, "
+                "50 mm neodim sürücüler ve çıkarılabilir gürültü engelleyici boom mikrofon. Nefes alan "
+                "soğutucu kumaş kulak pedleriyle uzun turnuva maratonlarında serin kalın."
+            ),
+            "specs": {
+                "Sürücü": "50 mm Neodim + Uzamsal 7.1 Ses",
+                "Kablosuz": "2.4GHz (12ms) + Eşzamanlı Bluetooth 5.3",
+                "Mikrofon": "Çıkarılabilir Kardioid AI Gürültü Engelleyici",
+                "Pil Ömrü": "60 Saate Kadar (USB-C Hızlı Şarj)",
+                "Ağırlık": "268 g",
+            },
+            "created_at": "2026-11-23 11:30:00",
+        },
     ]
 
     product_ids: dict[str, int] = {}
@@ -670,6 +964,102 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             5,
             "49 gram olduğuna inanamadım, kablosuz 8K dongle ile tepki süresi kabloludan farksız.",
             "2026-12-06 15:55:00",
+        ),
+        (
+            "aerobook-air-14-oled",
+            customer_id,
+            "Ahmet Yılmaz",
+            5,
+            "Çantada taşındığını bile hissetmiyorsunuz. OLED ekranın siyah derinliği ve fansız sessizliği harika.",
+            "2026-12-07 10:15:00",
+        ),
+        (
+            "workstation-z16-studio-rtx",
+            None,
+            "Sinan Karaca",
+            5,
+            "Blender ve DaVinci Resolve render sürelerim yarıya düştü. 64 GB RAM ağır sahnelerde büyük rahatlık.",
+            "2026-12-07 14:20:00",
+        ),
+        (
+            "novaphone-16-air-128gb",
+            None,
+            "İrem Yalçın",
+            4,
+            "İnanılmaz ince ve ele tam oturuyor, rengi gün ışığında çok zarif duruyor.",
+            "2026-12-08 09:40:00",
+        ),
+        (
+            "voltedge-gaming-phone-5g",
+            None,
+            "Arda Keskin",
+            5,
+            "Omuz tetik tuşları ve bypass şarj özelliği sayesinde uzun oyun seanslarında telefon hiç ısınmıyor.",
+            "2026-12-08 18:10:00",
+        ),
+        (
+            "studiowave-hi-res-masaustu-hoparlor",
+            None,
+            "Cemre Polat",
+            5,
+            "Küçük boyutuna rağmen alt frekanslar çok temiz. USB-C DAC üzerinden kayıpsız müzik dinlemek keyifli.",
+            "2026-12-09 11:05:00",
+        ),
+        (
+            "clearcast-usb-c-studyo-mikrofon",
+            None,
+            "Oğuzhan Tekin",
+            4,
+            "Klavye sesini arka planda gerçekten bastırıyor. Tak-çalıştır kurulumu çok pratik.",
+            "2026-12-09 16:30:00",
+        ),
+        (
+            "procolor-32-6k-referans-monitor",
+            None,
+            "Melis Uçar",
+            5,
+            "6K çözünürlükte metin keskinliği ve Nano-Matte kaplama gün boyu stüdyo ışığında göz yormuyor.",
+            "2026-12-10 13:25:00",
+        ),
+        (
+            "swiftplay-24-240hz-esports-ips",
+            None,
+            "Berkay Tunç",
+            5,
+            "CS2'de 240Hz ve 0.5ms tepki farkı anında hissediliyor, renkleri de TN paneller gibi soluk değil.",
+            "2026-12-10 20:50:00",
+        ),
+        (
+            "novawatch-classic-44mm-celik",
+            None,
+            "Hakan Soylu",
+            4,
+            "Takım elbiseyle de spor kıyafetle de çok şık duruyor. Çelik kasa çizilmelere karşı oldukça dirençli.",
+            "2026-12-11 08:30:00",
+        ),
+        (
+            "smartring-horizon-titanyum",
+            None,
+            "Defne Akın",
+            5,
+            "Gece kolumda saatle uyumayı sevmediğim için aldım, uyku ve nabız verileri çok tutarlı.",
+            "2026-12-11 19:15:00",
+        ),
+        (
+            "proaim-kablosuz-oyun-kontrolcusu",
+            None,
+            "Yusuf Erdem",
+            5,
+            "Hall-Effect analoglar ölü bölgede bile sıfır kayma yapıyor, arka pedallara makro atamak çok kullanışlı.",
+            "2026-12-12 15:40:00",
+        ),
+        (
+            "zerolag-7-1-kablosuz-oyuncu-kulakligi",
+            None,
+            "Eren Başar",
+            4,
+            "Hem PC dongle'ına hem telefona aynı anda bağlı kalabilmek oyun ortasında arama gelince çok işe yarıyor.",
+            "2026-12-12 22:00:00",
         ),
     ]
 
