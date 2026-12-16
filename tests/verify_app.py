@@ -6,6 +6,7 @@ temporary SQLite database so the live `eticaret.db` remains untouched.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -143,36 +144,46 @@ def run_api_contract_checks() -> None:
     assert status == 200 and c2.get("valid") is True and c2.get("discount") == 500.0, f"Coupon HOSGELDIN500 failed: {c2}"
 
 
-def run_verification() -> None:
-    """Launch isolated Flask test server and execute full Playwright + API checks."""
-    SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+def run_verification(live_url: str | None = None) -> None:
+    """Execute full Playwright + API checks against local Flask or a live URL."""
     temp_dir = tempfile.mkdtemp(prefix="novatek_qa_")
-    temp_db = os.path.join(temp_dir, "test_eticaret.db")
-
-    env = os.environ.copy()
-    env["DB_PATH"] = temp_db
-    env["PORT"] = str(TEST_PORT)
-    env["PYTHONUNBUFFERED"] = "1"
-
-    server_log_path = os.path.join(temp_dir, "server.log")
-    server_log_file = open(server_log_path, "w", encoding="utf-8")
-
-    server_proc = subprocess.Popen(
-        [sys.executable, str(APP_PATH)],
-        cwd=str(PROJECT_ROOT),
-        env=env,
-        stdout=server_log_file,
-        stderr=subprocess.STDOUT,
-        text=True,
+    is_live_mode = bool(live_url)
+    target_url = live_url.rstrip("/") if live_url else BASE_URL
+    out_screenshots_dir = (
+        Path(temp_dir) / "screenshots" if is_live_mode else SCREENSHOTS_DIR
     )
+    out_screenshots_dir.mkdir(parents=True, exist_ok=True)
+
+    server_proc: subprocess.Popen[str] | None = None
+    server_log_file = None
+
+    if not is_live_mode:
+        temp_db = os.path.join(temp_dir, "test_eticaret.db")
+        env = os.environ.copy()
+        env["DB_PATH"] = temp_db
+        env["PORT"] = str(TEST_PORT)
+        env["PYTHONUNBUFFERED"] = "1"
+
+        server_log_path = os.path.join(temp_dir, "server.log")
+        server_log_file = open(server_log_path, "w", encoding="utf-8")
+
+        server_proc = subprocess.Popen(
+            [sys.executable, str(APP_PATH)],
+            cwd=str(PROJECT_ROOT),
+            env=env,
+            stdout=server_log_file,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
 
     console_errors: list[str] = []
     page_errors: list[str] = []
     http_errors: list[str] = []
 
     try:
-        wait_for_server(BASE_URL, timeout_s=20.0)
-        run_api_contract_checks()
+        if not is_live_mode:
+            wait_for_server(target_url, timeout_s=20.0)
+            run_api_contract_checks()
 
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -194,12 +205,12 @@ def run_verification() -> None:
             )
 
             # 1. Load Homepage & verify all 13 images + layout
-            page.goto(BASE_URL, wait_until="networkidle")
+            page.goto(target_url, wait_until="networkidle")
             expect(page.locator("#product-grid .product-card")).to_have_count(12)
             expect(page.get_by_test_id("catalog-count-label")).to_contain_text("12 ürün")
             assert_all_images_loaded(page, expected_min_products=12)
             assert_no_horizontal_overflow(page, "desktop_home")
-            page.screenshot(path=str(SCREENSHOTS_DIR / "01_ana_sayfa.png"), full_page=False)
+            page.screenshot(path=str(out_screenshots_dir / "01_ana_sayfa.png"), full_page=False)
 
             # 2. Storefront flows: category filter, search, price sort
             page.get_by_test_id("cat-pill-laptoplar").click()
@@ -215,7 +226,7 @@ def run_verification() -> None:
             assert 1 <= pro_count < 12, f"Expected filtered results for 'Pro', got {pro_count}"
             page.locator("#catalog-section").scroll_into_view_if_needed()
             page.wait_for_timeout(200)
-            page.screenshot(path=str(SCREENSHOTS_DIR / "02_filtre_arama.png"), full_page=False)
+            page.screenshot(path=str(out_screenshots_dir / "02_filtre_arama.png"), full_page=False)
 
             # Reset filters & test price sort ascending / descending
             page.get_by_test_id("btn-reset-filters").click()
@@ -259,7 +270,7 @@ def run_verification() -> None:
                 '[data-testid="review-item"]'
             ).count()
             assert initial_reviews_count >= 1, "Expected seeded reviews in detail modal"
-            page.screenshot(path=str(SCREENSHOTS_DIR / "03_urun_detay.png"), full_page=False)
+            page.screenshot(path=str(out_screenshots_dir / "03_urun_detay.png"), full_page=False)
             page.get_by_test_id("close-product-modal").click()
             expect(page.get_by_test_id("product-modal")).to_be_hidden()
 
@@ -312,7 +323,7 @@ def run_verification() -> None:
                 f"Cart total mismatch: {total_val} vs {subtotal_val - discount_val}"
             )
             dismiss_toasts(page)
-            page.screenshot(path=str(SCREENSHOTS_DIR / "04_sepet.png"), full_page=False)
+            page.screenshot(path=str(out_screenshots_dir / "04_sepet.png"), full_page=False)
 
             # Proceed to Simulated Checkout
             page.get_by_test_id("btn-checkout").click()
@@ -323,7 +334,7 @@ def run_verification() -> None:
             page.get_by_test_id("fill-test-card-btn").click()
             expect(page.get_by_test_id("checkout-card-number")).to_have_value("4543 6000 1234 5678")
             page.wait_for_timeout(150)
-            page.screenshot(path=str(SCREENSHOTS_DIR / "05_odeme_simulasyon.png"), full_page=False)
+            page.screenshot(path=str(out_screenshots_dir / "05_odeme_simulasyon.png"), full_page=False)
 
             page.get_by_test_id("checkout-submit").click()
             expect(page.get_by_test_id("order-confirmation")).to_be_visible()
@@ -340,7 +351,7 @@ def run_verification() -> None:
             )
             page.wait_for_timeout(150)
             page.screenshot(
-                path=str(SCREENSHOTS_DIR / "06_siparis_onay_ve_siparislerim.png"),
+                path=str(out_screenshots_dir / "06_siparis_onay_ve_siparislerim.png"),
                 full_page=False,
             )
             page.get_by_test_id("close-orders-modal").click()
@@ -372,7 +383,7 @@ def run_verification() -> None:
             expect(page.get_by_test_id("kpi-products")).to_have_text("12")
             expect(page.get_by_test_id("kpi-users")).to_have_text("2")
             dismiss_toasts(page)
-            page.screenshot(path=str(SCREENSHOTS_DIR / "07_admin_panel.png"), full_page=False)
+            page.screenshot(path=str(out_screenshots_dir / "07_admin_panel.png"), full_page=False)
 
             # Create temporary test product via Admin UI
             temp_prod_name = "QA Test Laptop X1"
@@ -435,12 +446,12 @@ def run_verification() -> None:
                 if resp.status >= 400 and "favicon.ico" not in resp.url
                 else None,
             )
-            mobile_page.goto(BASE_URL, wait_until="networkidle")
+            mobile_page.goto(target_url, wait_until="networkidle")
             expect(mobile_page.locator("#product-grid .product-card")).to_have_count(12)
             assert_all_images_loaded(mobile_page, expected_min_products=12)
             assert_no_horizontal_overflow(mobile_page, "mobile_home_390x844")
             mobile_page.screenshot(
-                path=str(SCREENSHOTS_DIR / "08_mobil_gorunum.png"),
+                path=str(out_screenshots_dir / "08_mobil_gorunum.png"),
                 full_page=False,
             )
             mobile_context.close()
@@ -451,16 +462,29 @@ def run_verification() -> None:
         assert not page_errors, f"Uncaught page errors detected: {page_errors}"
         assert not http_errors, f"Unexpected HTTP >=400 responses detected: {http_errors}"
 
-        print("ALL QA VERIFICATION CHECKS PASSED (API + Playwright Desktop 1440x900 + Mobile 390x844)")
+        mode_label = f"LIVE STATIC ({target_url})" if is_live_mode else f"LOCAL FLASK ({target_url})"
+        print(
+            f"ALL QA VERIFICATION CHECKS PASSED [{mode_label}] "
+            "(Playwright Desktop 1440x900 + Mobile 390x844)"
+        )
     finally:
-        server_proc.terminate()
-        try:
-            server_proc.wait(timeout=5.0)
-        except subprocess.TimeoutExpired:
-            server_proc.kill()
-        server_log_file.close()
+        if server_proc is not None:
+            server_proc.terminate()
+            try:
+                server_proc.wait(timeout=5.0)
+            except subprocess.TimeoutExpired:
+                server_proc.kill()
+        if server_log_file is not None:
+            server_log_file.close()
         shutil.rmtree(temp_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":
-    run_verification()
+    parser = argparse.ArgumentParser(description="Verify NOVATEK e-commerce app")
+    parser.add_argument(
+        "--url",
+        default=None,
+        help="Optional live URL (e.g. GitHub Pages) to verify instead of starting local Flask",
+    )
+    args = parser.parse_args()
+    run_verification(live_url=args.url)

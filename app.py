@@ -8,7 +8,7 @@ import re
 import sqlite3
 from typing import Any
 
-from flask import Flask, g, jsonify, render_template, request, session
+from flask import Flask, g, jsonify, render_template, request, send_from_directory, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from db import (
@@ -172,6 +172,12 @@ def create_app() -> Flask:
     @app.get("/")
     def index():
         return render_template("index.html")
+
+    @app.route("/favicon.ico")
+    def favicon():
+        return send_from_directory(
+            BASE_DIR, "favicon.ico", mimetype="image/vnd.microsoft.icon"
+        )
 
     # ------------------------------------------------------------------
     # Authentication Endpoints
