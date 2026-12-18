@@ -34,11 +34,24 @@
   }
 
   function isStaticMode() {
+    if (!global.NovatekLocalAPI) return false;
+    const docEl = global.document && global.document.documentElement;
+    if (docEl && docEl.getAttribute('data-novatek-mode') === 'static') {
+      return true;
+    }
     const loc = global.location;
     if (!loc) return false;
     const host = String(loc.hostname || '').toLowerCase();
     const proto = String(loc.protocol || '').toLowerCase();
-    return Boolean(global.NovatekLocalAPI && (host.endsWith('github.io') || proto === 'file:'));
+    if (proto === 'file:' || host.endsWith('github.io')) {
+      return true;
+    }
+    const isLocalServer =
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1' ||
+      host === '[::1]';
+    return !isLocalServer && Boolean(host);
   }
 
   async function request(url, options = {}) {

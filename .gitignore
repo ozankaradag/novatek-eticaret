@@ -4,3 +4,4 @@ eticaret.db
 screenshots/
 .pytest_cache/
 *.tmp
+is-a-dev-basvuru/
